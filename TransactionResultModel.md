@@ -28,15 +28,17 @@ The TransactionResultModel should be a dumb-model object, using the com.loggingh
 ## Standardised naming
 There are so many different terms used in the code for roughly the same values. Here is an attempt to start standardising:
 
-* successfulTransactionCount - any total/sum/count of successful transactions
-* unsuccessfulTransactionCount - any total/sum/count of unsuccessful (aka failed) transactions
-* successfulTransactionDuration - any mean successful transaction duration
-* unsuccessfulTransactionDuration - any mean unsuccessful transaction duration
-* successfulTransactionTotalDuration - any mean successful transaction duration including the full time-in-test
+* **successfulTransactionCount** - any total/sum/count of successful transactions
+* **unsuccessfulTransactionCount** - any total/sum/count of unsuccessful (aka failed) transactions
+* **successfulTransactionDuration** - any mean successful transaction duration
+* **unsuccessfulTransactionDuration** - any mean unsuccessful transaction duration
+* **successfulTransactionTotalDuration** - any mean successful transaction duration including the full time-in-test
+
+_**Durations are always stored in nanoseconds by default**_.  Provide accessors for milliseconds where appropriate.
 
 They have counterparts when dealing with per-second aggregations
 
-* successfulTransactionsPerSecond - any mean of successful transactions averaged over a second
-* unsuccessfulTransactionPerSecond - any mean of unsuccessful (aka failed) transactions averaged over a second
+* **successfulTransactionsPerSecond** - any mean of successful transactions averaged over a second
+* **unsuccessfulTransactionPerSecond** - any mean of unsuccessful (aka failed) transactions averaged over a second
 
 
