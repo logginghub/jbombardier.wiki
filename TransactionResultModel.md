@@ -18,6 +18,12 @@ They summarise the following information:
 * The theoretical maximum success rate (ceiling rate) of the test for a single thread - 1000/time-in-test - effectively gives us the maximum rate you'll be able to drive a single thread through your test. This is very important when it comes to working out your next bottleneck - you'll never be able to fire data at your system faster than this value on a single thread.
 * A _ChartLineFormat_ that provides the information used to recognise this test/transactions plot on the charts
 * A list of ChartEvents that provide details about overlay information to be displayed on the plot for this test
+* The total count of unsuccessful transactions 
+* The threshold for the total count of unsuccessful transactions that will force the test to abort
+* The threshold for the mean successful transaction duration that will force the test to abort
+* An enumeration that controls the comparison operation (mean, stddev, tp90) to use for successful transaction duration abort checking
+* The minimum number of transactions we need to have processed before applying the successful transaction duration abort check
+
 
 # Implementation
 
