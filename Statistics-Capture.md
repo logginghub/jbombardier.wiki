@@ -32,13 +32,19 @@ JBombardier has a built in capture plugin for logging hub. Here is an example co
 
     <jbombardier>
       <hubCapture hub="localhost:15000">
-        <pattern path="/mytest/logginghub/gc" pattern="GC pause {time} ms collected {size} kb - [what]" values="time,size"/>
+        <pattern path="/mytest/logginghub/gc/{sourceHost}/{sourceApplication}" pattern="GC pause {time} ms collected {size} kb - [what]" values="time,size"/>
       </hubCapture>
     </jbombardier>
 
 This will connect to the hub at **localhost:15000** and generate events every time it sees the standard LoggingHub GC event pattern.  It will create two bits of data for each event - one for the length of time  reported from the collector, and one of the number of bytes of garbage collected.
 
 You can add multiple `<pattern .../>` elements if you want to extract more than one pattern from the same hub. If you have multiple hubs, you can add multiple `<hubCapture .../>` elements as well.
+
+If you have multiple application instances spread across multiple machines, you'll need to include something in the **path** to help differentiate results from different sources. You can use this by using **{tokens in curly braces}** within the path. Here is a list of the most helpful elements from the log event you can use to differentiate results:
+* {sourceHost}
+* {sourceAddress}
+* {sourceApplication}
+* {pid}
 
 ## JMX
 
