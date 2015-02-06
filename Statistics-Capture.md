@@ -96,5 +96,7 @@ Check the javadoc for the interface for the full details - we'll be taking a qui
         }
     }   
 
-Hopefully there shouldn't be too many surprises here - in the **configure** method you extract whatever variables you need from the **Metadata** instance (that has been filled with the data from the **properties** element in the XML configuration).  In the **doCapture** method, we use a utility class to pull the data from the url into a string, extract out whatever data you want (this is up to you!) and then build a **CapturedStatistic** and **send** it to the JBombardier console via the base class' helper method.
+Hopefully there shouldn't be too many surprises here - in the **configure** method you extract whatever variables you need from the **Metadata** instance (that has been filled with the data from the **properties** element in the XML configuration).  We pass the value of **interval** through a helper class to convert it in the number of milliseconds between each request, and pass that down to the base class as well so it can correctly configure its timer.
+
+In the **doCapture** method, we use a utility class to pull the data from the url into a string, extract out whatever data you want (this is up to you!) and then build a **CapturedStatistic** and **send** it to the JBombardier console via the base class' helper method.
    
