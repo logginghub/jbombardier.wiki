@@ -1,5 +1,3 @@
-# Introduction
-
 Statistics Capture is a JBombardier feature which allows you to gather external information during your test execution.  It is a very open and flexible feature, allowing you to bring pretty much anything into the test, and then recorded in the test reports.
 
 Here are some examples to get you thinking about how it might come in handy:
